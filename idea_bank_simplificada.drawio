@@ -1,0 +1,40 @@
+<mxfile>
+  <diagram id="simplificada" name="Arquitectura simplificada">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="0" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="front" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#1e1e1e;strokeWidth=2;fontColor=#1e1e1e;fontSize=20;" value="Frontend&#xa;Flutter" vertex="1">
+          <mxGeometry height="100" width="254" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#1e1e1e;strokeWidth=2;fontColor=#1e1e1e;fontSize=20;" value="API&#xa;.NET&#xa;(login + lógica)" vertex="1">
+          <mxGeometry height="100" width="254" x="500" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#1e1e1e;strokeWidth=2;fontColor=#1e1e1e;fontSize=20;" value="accountingDB&#xa;PostgreSQL" vertex="1">
+          <mxGeometry height="100" width="254" x="920" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="src" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#1e1e1e;strokeWidth=2;fontColor=#1e1e1e;fontSize=20;dashed=1;" value="Correos del banco,&#xa;recibos" vertex="1">
+          <mxGeometry height="100" width="254" x="80" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="n8n" parent="1" style="rounded=1;whiteSpace=wrap;html=0;fillColor=none;strokeColor=#1e1e1e;strokeWidth=2;fontColor=#1e1e1e;fontSize=20;dashed=1;" value="Automatizaciones&#xa;n8n" vertex="1">
+          <mxGeometry height="100" width="254" x="500" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontColor=#1e1e1e;" value="Línea continua: primera versión&#xa;Línea punteada: fase 2, opcional" vertex="1">
+          <mxGeometry height="60" width="304" x="870" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="front" style="html=0;rounded=0;strokeColor=#1e1e1e;strokeWidth=2;fontSize=14;fontColor=#1e1e1e;labelBackgroundColor=#ffffff;endArrow=open;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=open;" target="api" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="api" style="html=0;rounded=0;strokeColor=#1e1e1e;strokeWidth=2;fontSize=14;fontColor=#1e1e1e;labelBackgroundColor=#ffffff;endArrow=open;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=open;" target="db" value="SQL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="src" style="html=0;rounded=0;strokeColor=#1e1e1e;strokeWidth=2;fontSize=14;fontColor=#1e1e1e;labelBackgroundColor=#ffffff;endArrow=open;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;" target="n8n" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n8n" style="html=0;rounded=0;strokeColor=#1e1e1e;strokeWidth=2;fontSize=14;fontColor=#1e1e1e;labelBackgroundColor=#ffffff;endArrow=open;exitX=0.5;exitY=0;entryX=0.5;entryY=1;dashed=1;" target="api" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

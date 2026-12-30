@@ -1,0 +1,9 @@
+[submodule "personal-acounting-api"]
+	path = personal-acounting-api
+	url = https://github.com/Spdrd/personal-acounting-api.git
+[submodule "personal-acounting-frontend"]
+	path = personal-acounting-frontend
+	url = https://github.com/Spdrd/personal-acounting-frontend.git
+[submodule "personal-acounting-n8n"]
+	path = personal-acounting-n8n
+	url = https://github.com/Spdrd/personal-acounting-n8n.git
