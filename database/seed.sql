@@ -1,7 +1,7 @@
 -- Datos iniciales de las tablas paramétricas.
 -- Se puede ejecutar varias veces: actualiza los registros existentes sin duplicarlos.
 -- Sin BEGIN/COMMIT a propósito: si algo falla en pgAdmin, la sesión no queda bloqueada (error 25P02).
--- Con psql, usa: psql -v ON_ERROR_STOP=1 -1 -f 02_seed.sql
+-- Con psql, usa: psql -v ON_ERROR_STOP=1 -1 -f seed.sql
 
 INSERT INTO transaction_types (id, code, name) VALUES
     (1, 'income',  'Ingreso'),

@@ -1,8 +1,9 @@
 -- Esquema de la base de datos (PostgreSQL 13 o superior).
--- Fuente: er_diagram.drawio
+-- Fuente: er_diagram.drawio, más refresh_tokens, que usa la API para las sesiones.
+-- Orden: ddl.sql y después seed.sql. Para empezar de cero, ejecuta antes drop_all.sql.
 -- Los montos se guardan en la unidad mínima de su moneda (ver currencies.decimal_places).
 -- Sin BEGIN/COMMIT a propósito: si algo falla en pgAdmin, la sesión no queda bloqueada (error 25P02).
--- Con psql, usa: psql -v ON_ERROR_STOP=1 -1 -f 01_ddl.sql
+-- Con psql, usa: psql -v ON_ERROR_STOP=1 -1 -f ddl.sql
 
 -- ---------------------------------------------------------------------------
 -- Tablas paramétricas
@@ -39,6 +40,20 @@ CREATE TABLE app_users (
     name          VARCHAR(100) NOT NULL,
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
+
+-- Sesiones de usuario de la API (refresh tokens rotativos)
+CREATE TABLE refresh_tokens (
+    id         UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id    UUID        NOT NULL REFERENCES app_users (id),
+    family_id  UUID        NOT NULL,
+    token_hash CHAR(64)    NOT NULL UNIQUE,
+    expires_at TIMESTAMPTZ NOT NULL,
+    revoked_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+COMMENT ON COLUMN refresh_tokens.token_hash IS 'SHA-256 del token. El token original nunca se guarda.';
+COMMENT ON COLUMN refresh_tokens.family_id IS 'Agrupa los tokens de una misma sesión, para revocarla completa si se reutiliza uno.';
 
 CREATE TABLE pockets (
     id            UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -102,6 +117,8 @@ CREATE TABLE budgets (
 -- Índices (PostgreSQL no los crea solo para las claves foráneas)
 -- ---------------------------------------------------------------------------
 
+CREATE INDEX idx_refresh_tokens_family        ON refresh_tokens (family_id);
+CREATE INDEX idx_refresh_tokens_user          ON refresh_tokens (user_id);
 CREATE INDEX idx_transactions_user_date       ON transactions (user_id, date);
 CREATE INDEX idx_transactions_pocket          ON transactions (pocket_id);
 CREATE INDEX idx_transactions_recurrent       ON transactions (recurrent_payment_id);
